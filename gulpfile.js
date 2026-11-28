@@ -1,5 +1,7 @@
 import { spawnSync } from "child_process";
-import { existsSync, readFileSync, statSync, writeFileSync } from "fs";
+import { existsSync, readdirSync, readFileSync, statSync, writeFileSync } from "fs";
+import { homedir } from "os";
+import { join, resolve } from "path";
 import gulp from "gulp";
 import newer from "gulp-newer";
 import purgecss from "gulp-purgecss";
@@ -45,10 +47,38 @@ export const css = () =>
 		}))
 		.pipe(gulp.dest(build));
 
-function run(command, args, cwd) {
+function run(command, args, cwd, env) {
 	console.log("> " + [command, ...args].join(" "));
-	const result = spawnSync(command, args, { cwd, stdio: "inherit" });
+	const result = spawnSync(command, args, { cwd, stdio: "inherit", env: env && { ...process.env, ...env } });
 	if(result.status !== 0) throw new Error(`${command} failed with exit code ${result.status ?? result.error}`);
+}
+
+/**
+ * Rustc flags replacing the absolute paths of the sources
+ * embedded in the module (e.g. in panic messages),
+ * which would reveal the local user name
+ * and make the output depend on the machine.
+ * The dependencies must have been fetched, so that the registry folders exist.
+ */
+function remapPaths(crate) {
+	const cargoHome = process.env.CARGO_HOME ?? join(homedir(), ".cargo");
+	const registry = join(cargoHome, "registry", "src");
+	// With the rust-src component, std paths point to the local toolchain.
+	const options = { cwd: crate, encoding: "utf8" };
+	const sysroot = spawnSync("rustc", ["--print", "sysroot"], options).stdout.trim();
+	const maps = [
+		[resolve(crate), "fontfreeze"],
+		[join(cargoHome, "git", "checkouts"), "git"],
+		[join(sysroot, "lib", "rustlib", "src", "rust"), "rust"],
+	];
+	// One folder for each registry index,
+	// e.g. "index.crates.io-1949cf8c6b5b557f".
+	if(existsSync(registry)) {
+		for(const index of readdirSync(registry)) {
+			maps.push([join(registry, index), "crates"]);
+		}
+	}
+	return maps.map(([from, to]) => `--remap-path-prefix=${from}=${to}`);
 }
 
 /**
@@ -61,7 +91,10 @@ function buildWasm(optimize) {
 	const crate = "src/rust";
 	const out = build + "/wasm";
 	const target = "wasm32-unknown-unknown";
-	run("cargo", ["build", "--release", "--target", target], crate);
+	run("cargo", ["fetch", "--target", target], crate);
+	// The encoded form allows spaces in the paths; it overrides RUSTFLAGS.
+	const rustflags = { CARGO_ENCODED_RUSTFLAGS: remapPaths(crate).join("\x1f") };
+	run("cargo", ["build", "--release", "--target", target], crate, rustflags);
 
 	const wasmFile = `${crate}/target/${target}/release/fontfreeze.wasm`;
 	const stamp = out + "/.source";

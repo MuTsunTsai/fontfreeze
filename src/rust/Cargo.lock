@@ -168,8 +168,9 @@ dependencies = [
 
 [[package]]
 name = "fontoxide-colorlib"
-version = "0.1.0"
-source = "git+https://github.com/MuTsunTsai/fontoxide?rev=4f987ac8f610b57292763d2d7f97ee41eab9315a#4f987ac8f610b57292763d2d7f97ee41eab9315a"
+version = "0.2.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "94ed6a0caa6cdf67640c128fa378aa43ed79d9c73e73c813efc68c36862a2b99"
 dependencies = [
  "fontoxide-misc",
  "fontoxide-ttlib",
@@ -180,8 +181,9 @@ dependencies = [
 
 [[package]]
 name = "fontoxide-designspacelib"
-version = "0.1.0"
-source = "git+https://github.com/MuTsunTsai/fontoxide?rev=4f987ac8f610b57292763d2d7f97ee41eab9315a#4f987ac8f610b57292763d2d7f97ee41eab9315a"
+version = "0.2.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "ef54ddf11f9df4fb43c52386205a7ef576d977dfb898aeb46972e1a9306719ed"
 dependencies = [
  "fontoxide-misc",
  "indexmap",
@@ -191,13 +193,15 @@ dependencies = [
 
 [[package]]
 name = "fontoxide-encodings"
-version = "0.1.0"
-source = "git+https://github.com/MuTsunTsai/fontoxide?rev=4f987ac8f610b57292763d2d7f97ee41eab9315a#4f987ac8f610b57292763d2d7f97ee41eab9315a"
+version = "0.2.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "57bfb4bb583a12474ed5298acd42b85c2f0794f4b436f759a8c6d17a359d52e0"
 
 [[package]]
 name = "fontoxide-misc"
-version = "0.1.0"
-source = "git+https://github.com/MuTsunTsai/fontoxide?rev=4f987ac8f610b57292763d2d7f97ee41eab9315a#4f987ac8f610b57292763d2d7f97ee41eab9315a"
+version = "0.2.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "0d0a07938709e6347b9b6e8e8494e1f0338d9cf83020313e6bacdc648e7808de"
 dependencies = [
  "fontoxide-encodings",
  "indexmap",
@@ -208,8 +212,9 @@ dependencies = [
 
 [[package]]
 name = "fontoxide-otllib"
-version = "0.1.0"
-source = "git+https://github.com/MuTsunTsai/fontoxide?rev=4f987ac8f610b57292763d2d7f97ee41eab9315a#4f987ac8f610b57292763d2d7f97ee41eab9315a"
+version = "0.2.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "f24d33f8bd4c3398b405d3dc8e4d3ebd9691ecc054b9fbbd8ec637964276e363"
 dependencies = [
  "fontoxide-misc",
  "fontoxide-ttlib",
@@ -220,8 +225,9 @@ dependencies = [
 
 [[package]]
 name = "fontoxide-pens"
-version = "0.1.0"
-source = "git+https://github.com/MuTsunTsai/fontoxide?rev=4f987ac8f610b57292763d2d7f97ee41eab9315a#4f987ac8f610b57292763d2d7f97ee41eab9315a"
+version = "0.2.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "35075c599012b21381718846b8b011d4ed49171e5aef302f45517e913d051c25"
 dependencies = [
  "fontoxide-misc",
  "log",
@@ -230,8 +236,9 @@ dependencies = [
 
 [[package]]
 name = "fontoxide-repack"
-version = "0.1.0"
-source = "git+https://github.com/MuTsunTsai/fontoxide?rev=4f987ac8f610b57292763d2d7f97ee41eab9315a#4f987ac8f610b57292763d2d7f97ee41eab9315a"
+version = "0.2.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "c455c0c167fd9b4a063210b1d9b7ab81f647f175e84779d014e9a6d799bb2f67"
 dependencies = [
  "log",
  "thiserror",
@@ -239,8 +246,9 @@ dependencies = [
 
 [[package]]
 name = "fontoxide-subset"
-version = "0.1.0"
-source = "git+https://github.com/MuTsunTsai/fontoxide?rev=4f987ac8f610b57292763d2d7f97ee41eab9315a#4f987ac8f610b57292763d2d7f97ee41eab9315a"
+version = "0.2.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "24b832a61ad54999401129ab8e171abb59ccea85b282fcb97df7dbd3a960566f"
 dependencies = [
  "fontoxide-colorlib",
  "fontoxide-misc",
@@ -253,8 +261,9 @@ dependencies = [
 
 [[package]]
 name = "fontoxide-ttlib"
-version = "0.1.0"
-source = "git+https://github.com/MuTsunTsai/fontoxide?rev=4f987ac8f610b57292763d2d7f97ee41eab9315a#4f987ac8f610b57292763d2d7f97ee41eab9315a"
+version = "0.2.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "5acca66929b4a09603e9800ab0a536cd2446c2e329b2e55cd3dd3495adb86490"
 dependencies = [
  "brotli",
  "flate2",
@@ -273,8 +282,9 @@ dependencies = [
 
 [[package]]
 name = "fontoxide-ufolib"
-version = "0.1.0"
-source = "git+https://github.com/MuTsunTsai/fontoxide?rev=4f987ac8f610b57292763d2d7f97ee41eab9315a#4f987ac8f610b57292763d2d7f97ee41eab9315a"
+version = "0.2.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "1b0cc7e537915f97e0f830d09efc6d2eb8c1436cce87e6d7a19e85f12f1630ee"
 dependencies = [
  "flate2",
  "fontoxide-misc",
@@ -287,13 +297,15 @@ dependencies = [
 
 [[package]]
 name = "fontoxide-unicodedata"
-version = "0.1.0"
-source = "git+https://github.com/MuTsunTsai/fontoxide?rev=4f987ac8f610b57292763d2d7f97ee41eab9315a#4f987ac8f610b57292763d2d7f97ee41eab9315a"
+version = "0.2.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "d80ecf7d26dd874a95fd6e8dfc44845f49a05a121f126f018f739899d16f6f65"
 
 [[package]]
 name = "fontoxide-varlib"
-version = "0.1.0"
-source = "git+https://github.com/MuTsunTsai/fontoxide?rev=4f987ac8f610b57292763d2d7f97ee41eab9315a#4f987ac8f610b57292763d2d7f97ee41eab9315a"
+version = "0.2.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "88b90faacc41f52e4f02372dbe62e50d855e363eb612f07f791f2be37423c4a1"
 dependencies = [
  "fontoxide-colorlib",
  "fontoxide-designspacelib",
